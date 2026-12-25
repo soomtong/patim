@@ -68,6 +68,11 @@
 </pre>
 </details>
 
+## 지원 환경
+
+- macOS 14 Sonoma 이상
+- Apple Silicon, Intel
+
 ## 참고
 
 다음과 같은 프로젝트와 문서를 참고하였습니다.
