@@ -37,7 +37,7 @@ cat > Distribution.xml <<EOF
   <options customize="never" require-scripts="false" hostArchitectures="x86_64,arm64"/>
   <volume-check>
     <allowed-os-versions>
-      <os-version min="11.0"/>
+      <os-version min="14.0"/>
     </allowed-os-versions>
   </volume-check>
   <choices-outline>

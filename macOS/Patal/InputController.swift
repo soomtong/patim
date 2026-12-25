@@ -66,7 +66,7 @@ class InputController: IMKInputController {
     }
 
     @objc private func handleInputSourceChanged(_ notification: Notification) {
-        let endTotal = PerformanceTracerCompat.measureAsync("InputSourceChanged.Total")
+        let endTotal = PerformanceTracer.shared.measureAsync("InputSourceChanged.Total")
         defer { endTotal() }
 
         guard isControllerActivated else { return }
@@ -78,7 +78,7 @@ class InputController: IMKInputController {
         isInstanceSynced = true
         defer { isInstanceSynced = false }
 
-        let inputMethodID = PerformanceTracerCompat.measure("TIS.getCurrentInputMethodID") {
+        let inputMethodID = PerformanceTracer.shared.measure("TIS.getCurrentInputMethodID") {
             getCurrentInputMethodID()
         }
 
@@ -117,7 +117,7 @@ class InputController: IMKInputController {
 
     // 자판 변경 시 레이아웃 업데이트
     private func updateLayout(to newLayout: LayoutName) {
-        let endTotal = PerformanceTracerCompat.measureAsync("updateLayout.Total")
+        let endTotal = PerformanceTracer.shared.measureAsync("updateLayout.Total")
         defer { endTotal() }
 
         let _ = processor.flushCommit()

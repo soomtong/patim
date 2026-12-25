@@ -8,7 +8,6 @@
 import Foundation
 import os
 
-@available(macOS 12.0, *)
 final class PerformanceTracer: Sendable {
     static let shared = PerformanceTracer()
 
@@ -75,31 +74,6 @@ final class PerformanceTracer: Sendable {
     func logAsync(_ message: String) {
         Task.detached(priority: .background) { [logger] in
             logger.info("\(message, privacy: .public)")
-        }
-    }
-}
-
-// MARK: - 하위 버전 호환용 Fallback
-
-enum PerformanceTracerCompat {
-    @available(macOS 12.0, *)
-    static var tracer: PerformanceTracer {
-        return PerformanceTracer.shared
-    }
-
-    static func measure<T>(_ label: String, block: () throws -> T) rethrows -> T {
-        if #available(macOS 12.0, *) {
-            return try tracer.measure(label, block: block)
-        } else {
-            return try block()
-        }
-    }
-
-    static func measureAsync(_ label: String) -> () -> Void {
-        if #available(macOS 12.0, *) {
-            return tracer.measureAsync(label)
-        } else {
-            return {}
         }
     }
 }

@@ -52,7 +52,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func handleInputSourceChanged(_ notification: Notification) {
-        PerformanceTracerCompat.measure("AppDelegate.handleInputSourceChanged") {
+        PerformanceTracer.shared.measure("AppDelegate.handleInputSourceChanged") {
             logger.debug("TIS 입력 소스 변경 감지")
             NotificationCenter.default.post(name: .inputSourceChanged, object: nil)
         }
